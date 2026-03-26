@@ -4,12 +4,16 @@ import select
 import termios
 import tty
 import threading
+
+# Ensure the project root is on sys.path so crypto/ and transport/ are importable
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from rich.console import Console
 from rich.panel import Panel
 from rich.text import Text
-from Sender import Sender
-from Receiver import Receiver
-from utils import get_audio_input_devices, get_audio_output_devices
+from app.Sender import Sender
+from app.Receiver import Receiver
+from app.utils import get_audio_input_devices, get_audio_output_devices
 from transport.handshake import HandshakeCoordinator
 import time
 

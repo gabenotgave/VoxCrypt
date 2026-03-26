@@ -5,7 +5,13 @@ import threading
 import time
 import random
 import string
-from utils import suppress_stdout_stderr
+import os
+import sys
+
+# Ensure project root is on sys.path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from app.utils import suppress_stdout_stderr
 from crypto.symmetric import encrypt as aes_encrypt
 from crypto.framing import FrameType, encode_frame
 import base64

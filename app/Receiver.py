@@ -1,7 +1,13 @@
 import threading
 import pyaudio
 import ggwave
-from utils import suppress_stdout_stderr
+import os
+import sys
+
+# Ensure project root is on sys.path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from app.utils import suppress_stdout_stderr
 from crypto.symmetric import decrypt as aes_decrypt
 from crypto.framing import FrameType, decode_frame
 from crypto.errors import CryptoError
